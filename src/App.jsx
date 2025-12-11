@@ -41,6 +41,11 @@ import Services from "./pages/services";
 import CreateService from "./pages/services/create";
 import EditService from "./pages/services/edit";
 
+//contact
+import  ContactCreate from "./pages/contact/create";
+import ContactEdit  from "./pages/contact/edit";
+import  ContactList from "./pages/contact";
+
 function ProtectedRoute({ children }) {
   const token = localStorage.getItem("token");
   return token ? children : <Navigate to="/login" replace />;
@@ -99,8 +104,13 @@ export default function App() {
         <Route path="services" element={<Services />} />
         <Route path="services/create" element={<CreateService />} />
         <Route path="services/edit/:id" element={<EditService />} />
-      </Route>
+      
 
+      {/* CONTACT CRUD */}
+        <Route path="contacts" element={<ContactList />} />
+        <Route path="contact/create" element={<ContactCreate />} />
+        <Route path="contact/edit/:id" element={<ContactEdit />} />
+        </Route>
     </Routes>
   );
 }

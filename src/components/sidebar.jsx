@@ -15,6 +15,8 @@ export default function Sidebar() {
         <Link to="/testimonials" className="block hover:text-gray-300">Testimonials</Link>
         <Link to="/experience" className="block hover:text-gray-300">Experience</Link>
         <Link to="/services" className="block hover:text-gray-300">Services</Link>
+        <Link to="/contacts" className="block hover:text-gray-300">Contact</Link>
+
       </nav>
     </div>
   );
