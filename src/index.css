@@ -1,1 +1,36 @@
 @import "tailwindcss";
+/* Slide-up animation */
+@keyframes slideUp {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  .animate-slideUp {
+    animation: slideUp 0.8s ease-out;
+  }
+  
+  /* Fade-in animations */
+  @keyframes fadeInDelay {
+    0% { opacity: 0; transform: translateY(5px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fadeInDelay { animation: fadeInDelay 1s ease-out; }
+  .animate-fadeInDelay2 { animation: fadeInDelay 1.2s ease-out; }
+  .animate-fadeInDelay3 { animation: fadeInDelay 1.4s ease-out; }
+  
+  /* Floating animated background bubbles */
+  @keyframes floating1 {
+    0%, 100% { transform: translateY(0) translateX(0); }
+    50% { transform: translateY(-40px) translateX(20px); }
+  }
+  .animate-floating1 {
+    animation: floating1 6s ease-in-out infinite;
+  }
+  
+  @keyframes floating2 {
+    0%, 100% { transform: translateY(0) translateX(0); }
+    50% { transform: translateY(40px) translateX(-20px); }
+  }
+  .animate-floating2 {
+    animation: floating2 7s ease-in-out infinite;
+  }
+  
