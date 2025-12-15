@@ -11,18 +11,31 @@ export default function LoginPage() {
   const handleLogin = async (e) => {
     e.preventDefault();
     setLoading(true);
-
+  
     try {
       const res = await loginAdmin(form.email, form.password);
+      console.log("LOGIN RESPONSE:", res);
+  
+      if (!res?.data?.token) {
+        throw new Error("No token received");
+      }
+  
       localStorage.setItem("token", res.data.token);
       navigate("/");
     } catch (err) {
-      alert("Invalid credentials");
-    } finally {
+      console.error("LOGIN ERROR FULL:", err);
+      console.error("RESPONSE:", err?.response);
+      alert(
+        err?.response?.data?.message ||
+        err?.message ||
+        "Login failed"
+      );
+    }
+    finally {
       setLoading(false);
     }
   };
-
+  
   return (
     <div className="flex justify-center items-center h-screen bg-gradient-to-br from-purple-600 to-purple-300 overflow-hidden">
 
